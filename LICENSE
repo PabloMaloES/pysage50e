@@ -1,0 +1,48 @@
+MIT LIMITED LICENSE
+
+Copyright (c) 2025 Pablo Malo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. The Software is provided "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+RESTRICTIONS:
+
+- This software may NOT be used to create competing products or services.
+- This software may NOT be redistributed or sold as part of a larger package
+  without explicit written permission from ALCA TIC, S.L.
+- Reverse engineering, decompilation, or disassembly of the compiled binaries
+  (.pyd files) is strictly prohibited.
+- The source code may NOT be used to create derivative works that directly
+  compete with the original product.
+
+COMMERCIAL USE:
+
+For commercial use, distribution, or redistribution rights, please contact:
+Email: pysage50e@PabloMalo.es
+Website: https://github.com/WERTY/pysage50e
+
+SUPPORT AND DOCUMENTATION:
+
+For support, questions, or feature requests:
+- Email: pysage50e@infomsd.com
+- GitHub Issues: https://github.com/usuario/pysage50e/issues
+
+THIRD-PARTY LICENSES:
+
+This software may include third-party libraries with their own licenses.
+Please refer to the documentation for complete license information.

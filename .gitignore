@@ -1,0 +1,69 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+*.pyc
+*.pyo
+
+# Do not version Python source files by default
+*.py
+
+# Do not version markdown docs in this repo
+*.md
+!README.md
+
+# Allow only entrypoint/tests Python files
+!main.py
+!test*.py
+!tests/**/*.py
+
+# Do not track package source/binaries in this repo
+pysage50e/
+
+# Accidental shell redirection artifact
+$null
+
+# Local tooling/release config not tracked
+.python-version
+MANIFEST.in
+publish-safe.ps1
+pyproject.toml
+uv.lock
+
+build/
+dist/
+wheels/
+*.egg-info
+
+# Cython generated files
+*.so
+*.pyd
+*.c
+*.html
+
+# Backup directories
+apiSage50_source_backup/
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+test_env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+apiSage50/temp/
+*.log
+config.ini
+*.md
+!README.md
+*.ps1
