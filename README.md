@@ -94,23 +94,56 @@ cli = api.sql_to_namespace(sql)
 print(cli.CODIGO, cli.NOMBRE)
 ```
 
-## Especificacion de ejercicios (years)
+## Especificación de ejercicios (years)
 
-El query builder soporta seleccion por ejercicios con `SAGE50year`:
+El query builder soporta selección por ejercicios con `SAGE50year`:
 
-- `"*"` o `"@"`: todos
-- `"+"`: ultimo ejercicio
-- `"+2023"`: ejercicios desde 2023 en adelante
-- `"-"`: primer ejercicio
-- `-2022`: ejercicios hasta 2022
-- `[2021,2022,2023]`: lista explicita
-- `"2024"`: ejercicio unico
+- `"*"` o `"@"`: Todos los ejercicios disponibles
+- `"+"`: Último ejercicio
+- `"+2023"`: Ejercicios desde 2023 en adelante
+- `"-"`: Primer ejercicio
+- `"-2022"`: Ejercicios hasta 2022
+- `[2021, 2022, 2023]`: Lista explícita de Python (int, str o mixto)
+- `"2024"` o `2024`: Ejercicio único (funciona con string o entero)
 
-Ejemplo:
+> **⚠️ Nota sobre años de cierre**: Los ejercicios de cierre (identificados con `XQ`, ej: `2026XQ`) se filtran automáticamente. Esto evita errores al consultar tablas vacías o inexistentes. Si necesitas acceder a un año de cierre específico, usa la sintaxis de lista: `[2026, 2025]`.
+
+### Ejemplos de uso
 
 ```python
-aprocesar=api.SAGE50year([2021,2022,2023]`)
-sql = api.build_query("SELECT * FROM #facturas",aprocesar)
+# Todos los ejercicios
+aprocesar = api.SAGE50year("*")
+# Resultado: ['2020EJ', '2021EJ', '2022EJ', '2023EJ', '2024EJ']
+
+# Último ejercicio
+aprocesar = api.SAGE50year("+")
+# Resultado: '2024EJ'
+
+# Desde 2023 en adelante
+aprocesar = api.SAGE50year("+2023")
+# Resultado: ['2023EJ', '2024EJ']
+
+# Primer ejercicio
+aprocesar = api.SAGE50year("-")
+# Resultado: '2020EJ'
+
+# Hasta 2022
+aprocesar = api.SAGE50year("-2022")
+# Resultado: ['2020EJ', '2021EJ', '2022EJ']
+
+# Lista explícita (int, str o mixto)
+aprocesar = api.SAGE50year([2021, "2022", 2023])
+# Resultado: ['2021EJ', '2022EJ', '2023EJ']
+
+# Ejercicio único (string o int)
+aprocesar = api.SAGE50year("2024")
+# Resultado: '2024EJ'
+
+aprocesar = api.SAGE50year(2024)
+# Resultado: '2024EJ'
+
+# Uso en query
+sql = api.build_query("SELECT * FROM #facturas", aprocesar)
 rows = api.sql_to_list(sql)
 ```
 

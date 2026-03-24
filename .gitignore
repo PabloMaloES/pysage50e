@@ -67,3 +67,5 @@ config.ini
 *.md
 !README.md
 *.ps1
+.claude/settings.json
+.gitignore
