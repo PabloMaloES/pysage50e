@@ -15,7 +15,7 @@ Versión: 0.1.0
 """
 
 import sys
-
+import webbrowser
 # Reconfigurar stdout para UTF-8 (necesario para emojis en Windows)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -24,7 +24,6 @@ from pysage50e import (
     apiSAGE50,
     handle_error,
     log_debug,
-    log_debug_step,
     log_info,
     log_warning,
     Sage50AuthenticationError,
@@ -72,12 +71,13 @@ def ejemplo_consulta_simple():
             return
 
         # Consultar artículos
-        articulos = api.sql_to_dict("SELECT * FROM #articulo LIMIT 5")
+        query=api.build_query("SELECT top 5 * FROM #articulo")
+        articulos = api.sql_to_list(query)
 
         print(f"📦 Encontrados {len(articulos)} artículos")
         print("\n📋 Artículos:")
         for art in articulos:
-            print(f"  {art['CODART']:10s} | {art['NOMBRE'][:40]}")
+            print(f"  {art['CODIGO']:10s} | {art['NOMBRE'][:40]}")
 
     except Sage50QueryError as e:
         log_error(f"Error en query: {e}", context="ejemplo_2")
@@ -101,15 +101,17 @@ def ejemplo_consulta_con_filtro():
             return
 
         # Consultar cliente específico
-        cliente = api.sql_to_dict("SELECT * FROM #clientes WHERE CODCLI = ?", params=("00001",))
+        codcli='43000000'
+        query=api.build_query(f"SELECT * FROM #clientes WHERE CODIGO = {codcli}")
+        cliente = api.sql_to_dict(query)
 
         if cliente:
-            cli = cliente[0]
+            cli = cliente[codcli]
             print("👤 Cliente encontrado:")
-            print(f"   Código: {cli['CODCLI']}")
+            print(f"   Código: {cli['CODIGO']}")
             print(f"   Nombre: {cli['NOMBRE']}")
             print(f"   Dirección: {cli['DIRECCION']}")
-            print(f"   Teléfono: {cli['TELEFONO']}")
+            print(f"   CP:  {cli['CODPOST']}")
         else:
             print("❌ Cliente no encontrado")
 
@@ -131,7 +133,8 @@ def ejemplo_consulta_lista():
             return
 
         # Obtener solo IDs de albaranes
-        ids = api.sql_to_list("SELECT CODALB FROM #albaranes_cli LIMIT 10")
+        query=api.build_query("SELECT NUMERO FROM #c_albven")
+        ids = api.sql_to_list(query)
 
         print(f"📋 {len(ids)} albaranes:")
         print(f"IDs: {ids}")
@@ -154,9 +157,8 @@ def ejemplo_consulta_namespace():
             return
 
         # Consultar un producto
-        producto = api.sql_to_namespace(
-            "SELECT * FROM #articulo WHERE CODART = ?", params=("ART001",)
-        )
+        query=api.build_query("SELECT TOP 1 CODIGO,NOMBRE FROM #articulo ")
+        producto = api.sql_to_namespace(query)
 
         if producto:
             print("📦 Producto:")
@@ -172,34 +174,6 @@ def ejemplo_consulta_namespace():
         print(f"❌ Error: {e}")
 
 
-def ejemplo_query_builder():
-    """Ejemplo 6: Query builder avanzado"""
-    print("\n" + "=" * 60)
-    log_info("Ejemplo 6: Query builder avanzado", context="ejemplo_6")
-
-    try:
-        api = apiSAGE50()
-
-        if not api.lconecto:
-            log_error("No conectado", context="ejemplo_6")
-            return
-
-        # Usar query builder con placeholders
-        query = api.build_query(
-            "SELECT * FROM #albaranes_cli WHERE FECHA BETWEEN ? AND ?",
-            params=("2024-01-01", "2024-12-31"),
-        )
-
-        albaranes = api.sql_to_dict(query)
-        print(f"📊 {len(albaranes)} albaranes en 2024")
-
-        # Mostrar primeros 5
-        for alb in albaranes[:5]:
-            print(f"  {alb['CODALB']:10s} | {alb['FECHA']:10s} | {len(alb.get('LIN', []))} líneas")
-
-    except Sage50Error as e:
-        log_error(f"Error: {e}", context="ejemplo_6")
-        print(f"❌ Error: {e}")
 
 
 def ejemplo_especificacion_anios():
@@ -216,21 +190,30 @@ def ejemplo_especificacion_anios():
 
         # Ejercicios >= 2023
         print("📊 Ejercicios >= 2023:")
-        datos = api.sql_to_dict("SELECT * FROM #albaranes_cli+2023 LIMIT 3")
+        aprocesar=api.SAGE50year(["2023","+"])
+        print("Años Proceso:",aprocesar)
+        query=api.build_query("SELECT TOP 1 CODIGO,NOMBRE FROM #articulo ",aprocesar)
+        datos = api.sql_to_list(query)
         for d in datos:
-            print(f"  {d['CODALB']} | {d['FECHA']}")
+            print(f"  {d['CODIGO']} | {d['NOMBRE']}")
 
         # Ejercicios <= 2022
         print("\n📋 Ejercicios <= 2022:")
-        datos = api.sql_to_dict("SELECT * FROM #albaranes_cli-2022 LIMIT 3")
+        aprocesar=api.SAGE50year(["2022","-"])
+        print("Años Proceso:",aprocesar)
+        query=api.build_query("SELECT TOP 1 CODIGO,NOMBRE FROM #articulo ",aprocesar)
+        datos = api.sql_to_list(query)
         for d in datos:
-            print(f"  {d['CODALB']} | {d['FECHA']}")
+            print(f"  {d['CODIGO']} | {d['NOMBRE']}")
 
         # Lista de años específicos [2020, 2021, 2022]
         print("\n📅 Ejercicios [2020, 2021, 2022]:")
-        datos = api.sql_to_dict("SELECT * FROM #albaranes_cli[2020,2021,2022] LIMIT 3")
+        aprocesar=api.SAGE50year(["2020",2021, "2022"])
+        print("Años Proceso:",aprocesar)
+        # query=api.build_query("SELECT TOP 1 CODIGO,NOMBRE FROM #articulo ",aprocesar)
+        datos = api.sql_to_list(query)
         for d in datos:
-            print(f"  {d['CODALB']} | {d['FECHA']}")
+            print(f"  {d['CODIGO']} | {d['NOMBRE']}")
 
     except Sage50Error as e:
         log_error(f"Error: {e}", context="ejemplo_7")
@@ -320,12 +303,6 @@ def ejemplo_debug():
         log_info("Información importante", context="ejemplo_10")
         log_warning("Advertencia", context="ejemplo_10")
 
-        # Log de pasos (para seguimiento)
-        inicio = log_debug_step("PASO 1", "Conectando a base de datos")
-        # ... ejecutar código ...
-        fin = log_debug_step("PASO 2", "Consulta ejecutada")
-        duracion = fin - inicio
-        print(f"⏱️ Duración: {duracion:.3f} segundos")
 
     except Sage50Error as e:
         log_error(f"Error: {e}", context="ejemplo_10")
@@ -348,7 +325,7 @@ def main():
     ejemplo_consulta_con_filtro()
     ejemplo_consulta_lista()
     ejemplo_consulta_namespace()
-    ejemplo_query_builder()
+
     ejemplo_especificacion_anios()
     ejemplo_manejo_errores()
     ejemplo_recargar_conexion()
@@ -359,8 +336,9 @@ def main():
     print("=" * 60)
     print("\n💡 Para más información, consulta:")
     print("   - README.md (documentación completa)")
-    print("   - Documentación en: https://github.com/usuario/pysage50e/wiki")
+    print("   - Documentación en: https://pablomalo.es/pysage50e")
     print("   - Soporte: pysage50e@pablomalo.es")
+    webbrowser.open("https://pablomalo.es/pysage50e")
 
 
 def log_error(message: str, context: str = "general"):

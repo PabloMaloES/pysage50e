@@ -34,7 +34,7 @@ uv pip install pysage50e
 ## Requisitos
 
 - Windows
-- Python 3.4+
+- Python 3.10 a 3.14
 - Instalacion de Sage50 operativa
 - SQL Server accesible desde el equipo
 - Driver ODBC configurado por Sage (`cfgclisrv.xml`)
@@ -44,6 +44,11 @@ Dependencias runtime del paquete:
 - `pyodbc>=5.0.0`
 - `sqlparse>=0.4.0`
 - `pysimplegui-4-foss>=4.60.4`
+
+Nota de distribucion binaria:
+
+- Este paquete se distribuye en wheels binarios (`.pyd`) por version de Python.
+- Para cubrir 3.10, 3.11, 3.12, 3.13 y 3.14 hay que generar/publicar un wheel por cada version.
 
 ## Uso rapido
 
@@ -97,14 +102,15 @@ El query builder soporta seleccion por ejercicios con `SAGE50year`:
 - `"+"`: ultimo ejercicio
 - `"+2023"`: ejercicios desde 2023 en adelante
 - `"-"`: primer ejercicio
-- `"-2022"`: ejercicios hasta 2022
-- `"2021,2022,2023"`: lista explicita
+- `-2022`: ejercicios hasta 2022
+- `[2021,2022,2023]`: lista explicita
 - `"2024"`: ejercicio unico
 
 Ejemplo:
 
 ```python
-sql = api.build_query("SELECT * FROM #facturas", years=["2023", "2024"])
+aprocesar=api.SAGE50year([2021,2022,2023]`)
+sql = api.build_query("SELECT * FROM #facturas",aprocesar)
 rows = api.sql_to_list(sql)
 ```
 
@@ -144,8 +150,7 @@ Si faltan datos (terminal, servidor, autenticacion), puede abrir asistentes GUI 
 ## API publica principal
 
 - `apiSAGE50`
-- `Sage50ConnectionError`, `Sage50ConfigurationError`, `Sage50QueryError`, `Sage50ValidationError`, `Sage50AuthenticationError`, `Sage50DataError`
-- `log_debug`, `log_info`, `log_warning`, `log_debug_step`, `handle_error`
+
 
 ## Soporte
 
